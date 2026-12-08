@@ -110,7 +110,7 @@ const Appointment = () => {
       let finalServices = [...form.services];
 
       if (form.package) {
-        finalServices.push(`Package: ${form.package}`);
+        // Package is validated by the API.
       }
 
       if (form.hairWigConsultation) {
@@ -121,6 +121,7 @@ const Appointment = () => {
         name: form.name,
         mobile: form.mobile,
         services: finalServices,
+        packageId: form.package || undefined,
         preferredDate: form.date,
         preferredTime: form.time,
         notes: form.notes,
@@ -139,7 +140,7 @@ const Appointment = () => {
         hairWigConsultation: false,
       });
     } catch (error) {
-      alert("Failed to book appointment");
+      setError(error.response?.data?.message || "Failed to book appointment");
     } finally {
       setLoading(false);
     }
@@ -158,7 +159,7 @@ const Appointment = () => {
         {success ? (
           <div className="success-box">
             <h3>🎉 Appointment Booked!</h3>
-            <p>You will receive confirmation on WhatsApp.</p>
+            <p>Your request is pending salon confirmation.</p>
             <button onClick={() => setSuccess(false)}>
               Book Another
             </button>
@@ -208,7 +209,7 @@ const Appointment = () => {
               >
                 <option value="">-- No Package --</option>
                 {packages.map((pkg) => (
-                  <option key={pkg._id} value={pkg.name}>
+                  <option key={pkg._id} value={pkg._id}>
                     {pkg.name}
                   </option>
                 ))}

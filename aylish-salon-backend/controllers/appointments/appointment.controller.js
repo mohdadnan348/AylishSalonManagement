@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+import Package from "../../models/Package.model.js";
 import Appointment from "../../models/Appointment.model.js";
 import { sendWhatsAppMessage } from "../../utils/sendWhatsApp.js";
 
@@ -25,7 +27,7 @@ export const createAppointment = async (req, res) => {
       !name ||
       !mobile ||
       !gender ||
-      !services ||
+      (!services && !packageId) ||
       !preferredDate ||
       !preferredTime
     ) {
@@ -36,9 +38,10 @@ export const createAppointment = async (req, res) => {
     }
 
     // 🔁 services ensure array
-    const selectedServices = Array.isArray(services)
-      ? services
-      : [services];
+    const selectedServices = Array.isArray(services) ? services : services ? [services] : [];
+    if (typeof name !== "string" || !name.trim() || name.length > 120 || typeof mobile !== "string" || !/^[6-9]\d{9}$/.test(mobile) || !["Male","Female","Other"].includes(gender) || typeof preferredDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(preferredDate) || typeof preferredTime !== "string" || !/^([01]\d|2[0-3]):[0-5]\d$/.test(preferredTime) || !Number.isFinite(Date.parse(preferredDate)) || new Date(preferredDate).toISOString().slice(0,10)!==preferredDate || Date.parse(preferredDate+"T"+preferredTime+":00+05:30") <= Date.now() || selectedServices.length > 30 || selectedServices.some(v=>typeof v!=="string" || !v.trim() || v.length>200) || (notes != null && (typeof notes!=="string" || notes.length>2000))) return res.status(400).json({success:false,message:"Invalid booking details or past date/time"});
+    if(packageId){if(typeof packageId!=="string" || !/^[a-f0-9]{24}$/i.test(packageId)) return res.status(400).json({success:false,message:"Invalid package"}); const pkg=await Package.findOne({_id:packageId,isActive:true}); if(!pkg)return res.status(400).json({success:false,message:"Package unavailable"}); selectedServices.push("Package: "+pkg.name);}
+
 
     if (selectedServices.length === 0) {
       return res.status(400).json({
@@ -55,7 +58,7 @@ export const createAppointment = async (req, res) => {
         }))
       : [];
 
-    const bookingId = "AY-" + Date.now();
+    const bookingId = "AY-" + randomUUID();
 
     await Appointment.create({
       bookingId,
@@ -78,7 +81,8 @@ export const createAppointment = async (req, res) => {
       message: "Appointment booked successfully",
     });
   } catch (error) {
-    console.error("Create Appointment Error:", error);
+    if(error.code===11000) return res.status(409).json({success:false,message:"This time slot is already booked"});
+    console.error("Create Appointment Error:", error.name);
     res.status(500).json({
       success: false,
       message: "Booking failed",
@@ -126,10 +130,9 @@ export const confirmAppointment = async (req, res) => {
       });
     }
 
-    appointment.status = "Confirmed";
-    await appointment.save();
+    if (!await Appointment.findOneAndUpdate({_id:appointment._id,status:"Pending"},{status:"Confirmed"})) return res.status(409).json({success:false,message:"Only pending bookings can be confirmed"});
 
-    await sendWhatsAppMessage(
+    const notificationSent = await sendWhatsAppMessage(
       appointment.customer.mobile,
       `✅ Your appointment (${appointment.bookingId}) is CONFIRMED`
     );
@@ -137,6 +140,7 @@ export const confirmAppointment = async (req, res) => {
     res.json({
       success: true,
       message: "Appointment confirmed",
+      notificationSent,
     });
   } catch (error) {
     console.error("Confirm Appointment Error:", error);
@@ -154,9 +158,7 @@ export const confirmAppointment = async (req, res) => {
  */
 export const completeAppointment = async (req, res) => {
   try {
-    await Appointment.findByIdAndUpdate(req.params.id, {
-      status: "Completed",
-    });
+    if (!await Appointment.findOneAndUpdate({_id:req.params.id,status:"Confirmed"},{status:"Completed"})) return res.status(409).json({success:false,message:"Only confirmed bookings can be completed"});
 
     res.json({
       success: true,
@@ -187,10 +189,9 @@ export const cancelAppointment = async (req, res) => {
       });
     }
 
-    appointment.status = "Cancelled";
-    await appointment.save();
+    if (!await Appointment.findOneAndUpdate({_id:appointment._id,status:{$in:["Pending","Confirmed"]}},{status:"Cancelled"})) return res.status(409).json({success:false,message:"Booking cannot be cancelled"});
 
-    await sendWhatsAppMessage(
+    const notificationSent = await sendWhatsAppMessage(
       appointment.customer.mobile,
       `❌ Your appointment (${appointment.bookingId}) is CANCELLED`
     );
@@ -198,6 +199,7 @@ export const cancelAppointment = async (req, res) => {
     res.json({
       success: true,
       message: "Appointment cancelled",
+      notificationSent,
     });
   } catch (error) {
     console.error("Cancel Appointment Error:", error);

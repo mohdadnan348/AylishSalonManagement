@@ -10,6 +10,7 @@ import upload from "../middlewares/upload.middleware.js";
 import { protectAdmin } from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
+const safe = fn => (req,res,next) => Promise.resolve(fn(req,res,next)).catch(next);
 
 /**
  * =====================================
@@ -31,7 +32,7 @@ router.post(
  * GET /api/gallery
  * =====================================
  */
-router.get("/", getGalleryImages);
+router.get("/", safe(getGalleryImages));
 
 /**
  * =====================================
@@ -42,7 +43,7 @@ router.get("/", getGalleryImages);
 router.patch(
   "/:id/toggle",
   protectAdmin,
-  toggleGalleryStatus
+  safe(toggleGalleryStatus)
 );
 
 /**
@@ -54,7 +55,7 @@ router.patch(
 router.delete(
   "/:id",
   protectAdmin,
-  deleteGalleryImage
+  safe(deleteGalleryImage)
 );
 
 export default router;

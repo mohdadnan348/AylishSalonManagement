@@ -7,7 +7,7 @@ import {
 const router = express.Router();
 
 // One time only (remove after setup)
-router.post("/create", createAdmin);
+// Admin creation is CLI-only.
 
 // Login
 router.post("/login", adminLogin);

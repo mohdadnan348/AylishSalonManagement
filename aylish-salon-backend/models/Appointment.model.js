@@ -86,4 +86,6 @@ const appointmentSchema = new mongoose.Schema(
   }
 );
 
+appointmentSchema.index({preferredDate:1,preferredTime:1},{unique:true,partialFilterExpression:{status:{$in:["Pending","Confirmed"]}}});
+
 export default mongoose.model("Appointment", appointmentSchema);

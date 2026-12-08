@@ -22,7 +22,7 @@ const router = express.Router();
 // POST /api/appointments
 router.post(
   "/",
-  upload.array("referenceImages", 5),
+  // JSON bookings only; private reference-image storage is not configured.
   createAppointment
 );
 

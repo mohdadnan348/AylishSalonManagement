@@ -1,22 +1,8 @@
-import dotenv from "dotenv";
-import path from "path";
+import "dotenv/config";
 import app from "./app.js";
 import connectDB from "./config/db.js";
-
-// 🔥 EXPLICIT ENV LOAD (Windows safe)
-dotenv.config({
-  path: path.resolve(process.cwd(), ".env"),
-});
-
-console.log("ENV CHECK:", {
-  mongo: process.env.MONGO_URI,
-  cloudinary: process.env.CLOUDINARY_API_KEY,
-});
-
-connectDB();
-
-const PORT = process.env.PORT || 5000;
-
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
-});
+import Appointment from "./models/Appointment.model.js";
+if (!process.env.MONGO_URI || (process.env.JWT_SECRET || "").length < 32) throw new Error("Configure MONGO_URI and JWT_SECRET (32+ characters)");
+await connectDB();
+await Appointment.init();
+app.listen(process.env.PORT || 5000, "0.0.0.0", () => console.log("API ready"));

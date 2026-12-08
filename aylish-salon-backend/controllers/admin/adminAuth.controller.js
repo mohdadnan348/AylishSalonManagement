@@ -12,7 +12,7 @@ export const adminLogin = async (req, res) => {
     const { email, password } = req.body;
 
     // 🔴 Validation
-    if (!email || !password) {
+    if (typeof email !== "string" || typeof password !== "string" || !email || !password || password.length > 200) {
       return res.status(400).json({
         success: false,
         message: "Email and password are required",
@@ -20,7 +20,7 @@ export const adminLogin = async (req, res) => {
     }
 
     // 🔍 Find admin
-    const admin = await Admin.findOne({ email }).select("+password");
+    const admin = await Admin.findOne({ email: email.trim().toLowerCase() }).select("+password");
 
     if (!admin) {
       return res.status(401).json({

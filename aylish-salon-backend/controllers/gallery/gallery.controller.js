@@ -13,31 +13,11 @@ export const createGalleryImage = async (req, res, next) => {
       });
     }
 
-    // 🔥 FINAL FIX: FORCE CONFIG AT RUNTIME
-    cloudinary.v2.config({
-      cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-      api_key: process.env.CLOUDINARY_API_KEY,
-      api_secret: process.env.CLOUDINARY_API_SECRET,
-    });
-
-    console.log(
-      "CLOUDINARY RUNTIME KEY:",
-      cloudinary.v2.config().api_key
-    );
-
-    const result = await cloudinary.v2.uploader.upload(
-      req.file.path,
-      {
-        folder: "aylish/gallery",
-        resource_type: "image",
-      }
-    );
-
     const image = await Gallery.create({
       title: req.body.title || "Salon Work",
       image: {
-        url: result.secure_url,
-        publicId: result.public_id,
+        url: req.file.path,
+        publicId: req.file.filename,
       },
       isActive: true,
     });
@@ -92,7 +72,8 @@ export const deleteGalleryImage = async (req, res) => {
 
   // 🔥 delete from cloudinary also
   if (img.image?.publicId) {
-    await cloudinary.uploader.destroy(img.image.publicId);
+    cloudinary.v2.config({cloud_name:process.env.CLOUDINARY_CLOUD_NAME,api_key:process.env.CLOUDINARY_API_KEY,api_secret:process.env.CLOUDINARY_API_SECRET});
+    await cloudinary.v2.uploader.destroy(img.image.publicId);
   }
 
   await img.deleteOne();
