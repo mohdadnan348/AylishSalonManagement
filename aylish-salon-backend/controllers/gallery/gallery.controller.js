@@ -15,6 +15,7 @@ export const createGalleryImage = async (req, res, next) => {
 
     const image = await Gallery.create({
       title: req.body.title || "Salon Work",
+      category: req.body.category || "general",
       image: {
         url: req.file.path,
         publicId: req.file.filename,
@@ -38,7 +39,9 @@ export const createGalleryImage = async (req, res, next) => {
  * ===============================
  */
 export const getGalleryImages = async (req, res) => {
-  const images = await Gallery.find().sort({ createdAt: -1 });
+  const filter = req.galleryAdmin ? {} : { isActive: true };
+  if (req.query.category && typeof req.query.category === "string") filter.category = req.query.category;
+  const images = await Gallery.find(filter).sort({ createdAt: -1 });
 
   res.json({
     success: true,

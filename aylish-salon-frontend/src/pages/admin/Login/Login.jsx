@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./Login.css";
+import logo from "../../../assets/logo.png";
 
 import Loader from "../../../components/common/Loader/Loader";
 import { adminLogin } from "../../../services/auth.service";
@@ -48,7 +49,7 @@ const Login = () => {
       // redirect AFTER token saved
       window.location.replace("/admin/dashboard");
     } catch (err) {
-      setError("Invalid email or password");
+      setError(err.response?.data?.message || (err.response ? "Login failed" : "Cannot connect to server"));
     } finally {
       setLoading(false);
     }
@@ -57,7 +58,7 @@ const Login = () => {
   return (
     <div className="admin-login-page">
       <div className="login-card">
-        <h2>Admin Login</h2>
+        <img className="login-brand" src={logo} alt="Aylish Salon"/><h2>Admin Login</h2>
         <p>Login to access admin dashboard</p>
 
         {error && <div className="error-msg">{error}</div>}

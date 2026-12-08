@@ -6,8 +6,8 @@ import api from "./api";
  * ================================
  * @param {string} category (optional)
  */
-export const getGalleryImages = (category = "") => {
-  let url = "/gallery";
+export const getGalleryImages = (category = "", admin = false) => {
+  let url = admin ? "/gallery/admin" : "/gallery";
 
   if (category) {
     url += `?category=${encodeURIComponent(category)}`;

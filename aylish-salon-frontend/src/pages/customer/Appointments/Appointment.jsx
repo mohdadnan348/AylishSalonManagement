@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import "./Appointment.css";
 
 // Components
@@ -12,7 +13,9 @@ import { createAppointment } from "../../../services/appointment.service";
 const HAIR_WIG_SERVICE = "Hair Wig / Hair Patch Consultation";
 
 const Appointment = () => {
+  const [params] = useSearchParams();
   const [services, setServices] = useState([]);
+  const [serviceQuery,setServiceQuery] = useState("");
   const [packages, setPackages] = useState([]);
   const [pageLoading, setPageLoading] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -21,6 +24,7 @@ const Appointment = () => {
 
   const [form, setForm] = useState({
     name: "",
+    gender: "",
     mobile: "",
     services: [],
     package: "",
@@ -48,6 +52,8 @@ const Appointment = () => {
 
         setServices(flatServices);
         setPackages(activePackages);
+        const selected = params.get("package");
+        if (activePackages.some(p=>p._id === selected)) setForm(prev=>({...prev,package:selected}));
       } catch (err) {
         console.error("Failed to load appointment data");
       } finally {
@@ -125,12 +131,13 @@ const Appointment = () => {
         preferredDate: form.date,
         preferredTime: form.time,
         notes: form.notes,
-        gender: "Male",
+        gender: form.gender,
       });
 
       setSuccess(true);
       setForm({
         name: "",
+        gender: "",
         mobile: "",
         services: [],
         package: "",
@@ -182,6 +189,7 @@ const Appointment = () => {
               onChange={handleChange}
             />
 
+            <select aria-label="Gender" name="gender" value={form.gender || ""} onChange={handleChange} required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select>
             {error && <p className="error-text">{error}</p>}
 
             {/* 🔹 HAIR WIG CONSULTATION */}
@@ -219,8 +227,9 @@ const Appointment = () => {
             {/* SERVICES */}
             <div className="service-multi-select">
               <label>Select Services *</label>
+              <input aria-label="Search services" placeholder="Find a service" value={serviceQuery} onChange={e=>setServiceQuery(e.target.value)}/>
               <div className="service-options">
-                {services.map((service) => (
+                {services.filter(service=>service.toLowerCase().includes(serviceQuery.toLowerCase())).map((service) => (
                   <label key={service} className="service-item-card">
                     <input
                       type="checkbox"
@@ -235,14 +244,14 @@ const Appointment = () => {
 
             <input
               type="date"
-              name="date"
+              name="date" required aria-label="Appointment date" min={new Date().toLocaleDateString("en-CA", {timeZone:"Asia/Kolkata"})}
               value={form.date}
               onChange={handleChange}
             />
 
             <input
               type="time"
-              name="time"
+              name="time" required aria-label="Appointment time"
               value={form.time}
               onChange={handleChange}
             />

@@ -10,9 +10,9 @@ const Header = () => {
       <div className="header-container">
 
         {/* LOGO ONLY */}
-        <div className="header-logo" onClick={() => navigate("/")}>
-          <img src={logo} alt="Aylish Salon" />
-        </div>
+        <button className="header-logo" onClick={() => navigate("/")} aria-label="Aylish home">
+          <img src={logo} alt="Aylish Salon" /><span className="brand-word">AYLISH<small>SALON & BEAUTY</small></span>
+        </button>
 
         {/* NAV */}
         <nav className="header-nav">
@@ -20,6 +20,7 @@ const Header = () => {
           <NavLink to="/services">Services</NavLink>
           <NavLink to="/packages">Packages</NavLink>
           <NavLink to="/gallery">Gallery</NavLink>
+          <NavLink to="/contact">Contact</NavLink>
           <NavLink to="/appointment">Book Now</NavLink>
         </nav>
 

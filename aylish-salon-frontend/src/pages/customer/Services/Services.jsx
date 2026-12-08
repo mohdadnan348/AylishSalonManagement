@@ -6,6 +6,9 @@ import { getAllServices } from "../../../services/service.service";
 
 const Services = () => {
   const [serviceGroups, setServiceGroups] = useState([]);
+  const [query,setQuery] = useState("");
+  const [category,setCategory] = useState("All");
+  const visible = serviceGroups.filter(g=>category === "All" || g.category === category).map(g=>({...g,items:g.items.filter(item=>item.toLowerCase().includes(query.toLowerCase()) || g.category.toLowerCase().includes(query.toLowerCase()))})).filter(g=>g.items.length);
   const [loading, setLoading] = useState(true);
   const [openCategory, setOpenCategory] = useState(null);
 
@@ -51,9 +54,11 @@ const Services = () => {
       </div>
 
       {/* ================= ACCORDION ================= */}
+      <div className="filter-bar"><input aria-label="Search services" placeholder="Search treatments" value={query} onChange={e=>setQuery(e.target.value)}/><select aria-label="Service category" value={category} onChange={e=>setCategory(e.target.value)}><option>All</option>{serviceGroups.map(g=><option key={g.category}>{g.category}</option>)}</select><button onClick={()=>{setQuery("");setCategory("All");}}>Reset</button></div>
       <div className="services-accordion">
-        {serviceGroups.map((group) => {
-          const isOpen = openCategory === group.category;
+        {visible.length === 0 && <p className="empty-text">No matching services</p>}
+        {visible.map((group) => {
+          const isOpen = Boolean(query) || category !== "All" || openCategory === group.category;
 
           return (
             <div

@@ -43,17 +43,18 @@ const Gallery = () => {
       <div className="gallery-filters">
         {categories.map((cat) => (
           <button
-            key={cat}
+            key={cat.replaceAll("-", " ")}
             className={activeCategory === cat ? "active" : ""}
             onClick={() => setActiveCategory(cat)}
           >
-            {cat}
+            {cat.replaceAll("-", " ")}
           </button>
         ))}
       </div>
 
       {/* IMAGES */}
       <div className="gallery-grid">
+        {filteredGallery.length === 0 && <p className="empty-text">No images in this category</p>}
         {filteredGallery.map((g) => (
           <div
             key={g._id}

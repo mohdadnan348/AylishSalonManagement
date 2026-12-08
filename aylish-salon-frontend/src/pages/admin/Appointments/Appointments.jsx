@@ -18,8 +18,10 @@ const TABS = ["All", "Pending", "Confirmed", "Completed", "Cancelled"];
 
 const Appointments = () => {
   const [appointments, setAppointments] = useState([]);
-  const [filtered, setFiltered] = useState([]);
+  const [search, setSearch] = useState("");
+  const [dateFilter, setDateFilter] = useState("");
   const [activeTab, setActiveTab] = useState("All");
+  const filtered = appointments.filter(a => (activeTab === "All" || a.status?.toLowerCase() === activeTab.toLowerCase()) && (!dateFilter || String(a.preferredDate).slice(0,10) === dateFilter) && [a.customer?.name,a.customer?.mobile,...(a.services || [])].join(" ").toLowerCase().includes(search.trim().toLowerCase()));
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState("");
 
@@ -27,9 +29,7 @@ const Appointments = () => {
     fetchAppointments();
   }, []);
 
-  useEffect(() => {
-    filterAppointments();
-  }, [activeTab, appointments]);
+
 
   const fetchAppointments = async () => {
     try {
@@ -40,16 +40,6 @@ const Appointments = () => {
       console.error("Appointments fetch failed", err);
     } finally {
       setLoading(false);
-    }
-  };
-
-  const filterAppointments = () => {
-    if (activeTab === "All") {
-      setFiltered(appointments);
-    } else {
-      setFiltered(
-        appointments.filter((a) => a.status === activeTab)
-      );
     }
   };
 
@@ -117,6 +107,7 @@ const Appointments = () => {
         </div>
       </div>
 
+      <div className="filter-bar"><input aria-label="Search appointments" placeholder="Search name, phone or service" value={search} onChange={e=>setSearch(e.target.value)}/><input aria-label="Appointment date" type="date" value={dateFilter} onChange={e=>setDateFilter(e.target.value)}/><button onClick={()=>{setSearch("");setDateFilter("");setActiveTab("All");}}>Reset</button><span>{filtered.length} appointments</span></div>
       {/* LIST */}
       {filtered.length === 0 ? (
         <div className="empty-state">No appointments found</div>
@@ -161,7 +152,7 @@ const Appointments = () => {
                 {item.status}
               </span>
 
-              <MoreVertical size={18} />
+              
             </div>
 
             {/* ACTIONS (UI SAME STYLE – just buttons) */}

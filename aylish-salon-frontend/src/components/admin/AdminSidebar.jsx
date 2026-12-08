@@ -7,6 +7,7 @@ import {
   LogOut,
 } from "lucide-react";
 import "./AdminSidebar.css";
+import { useAuth } from "../../context/AuthContext";
 
 // ✅ OPTION A: public folder logo
 // <img src="/logo.png" />
@@ -17,16 +18,13 @@ import logo from "../../assets/logo.png";
 const AdminSidebar = () => {
   const navigate = useNavigate();
 
-  const logout = () => {
-    localStorage.removeItem("token");
-    navigate("/admin/login");
-  };
+  const { logout } = useAuth();
 
   return (
     <aside className="admin-sidebar">
       {/* LOGO */}
         <div className="sidebar-logo">
-        <img src={logo} alt="AYlish Admin" className="sidebar-logo-img" />
+        <img src={logo} alt="AYlish Admin" className="sidebar-logo-img" /><span className="brand-word">AYLISH<small>MANAGEMENT</small></span>
       </div>
 
       {/* MENU */}
@@ -53,10 +51,10 @@ const AdminSidebar = () => {
       </nav>
 
       {/* LOGOUT */}
-      <div className="sidebar-footer" onClick={logout}>
+      <button className="sidebar-footer" onClick={logout}>
         <LogOut size={18} />
         Logout
-      </div>
+      </button>
     </aside>
   );
 };

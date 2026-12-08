@@ -15,6 +15,10 @@ import { getAllServices } from "../../../services/service.service";
 
 const ManagePackages = () => {
   const [packages, setPackages] = useState([]);
+  const [query,setQuery] = useState("");
+  const [sort,setSort] = useState("default");
+  const [status,setStatus] = useState("all");
+  const visible = packages.filter(p => [p.name,p.description,...(p.services||[])].join(" ").toLowerCase().includes(query.toLowerCase()) && (status === "all" || Boolean(p.isActive) === (status === "active"))).sort((a,b)=> sort === "default" ? 0 : a.price == null ? (b.price == null ? 0 : 1) : b.price == null ? -1 : sort === "low" ? a.price-b.price : b.price-a.price);
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
@@ -47,8 +51,7 @@ const ManagePackages = () => {
   useEffect(() => {
     const init = async () => {
       setLoading(true);
-      await Promise.all([fetchPackages(), fetchServices()]);
-      setLoading(false);
+      try { await Promise.all([fetchPackages(), fetchServices()]); } catch (e) { alert("Could not load packages or services"); } finally { setLoading(false); }
     };
     init();
   }, []);
@@ -84,6 +87,7 @@ const ManagePackages = () => {
       services: form.services,
     };
 
+    try {
     if (editingId) {
       await updatePackage(editingId, payload);
     } else {
@@ -92,8 +96,8 @@ const ManagePackages = () => {
 
     setShowModal(false);
     resetForm();
-    fetchPackages();
-    setActionLoading(false);
+    await fetchPackages();
+    } catch(e) { alert(e.response?.data?.message || "Could not save package"); } finally { setActionLoading(false); }
   };
 
   const handleEdit = (pkg) => {
@@ -139,9 +143,11 @@ const ManagePackages = () => {
         </button>
       </div>
 
+      <div className="filter-bar"><input aria-label="Search packages" placeholder="Search packages" value={query} onChange={e=>setQuery(e.target.value)}/><select aria-label="Sort prices" value={sort} onChange={e=>setSort(e.target.value)}><option value="default">Default order</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select><select aria-label="Package status" value={status} onChange={e=>setStatus(e.target.value)}><option value="all">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select><button onClick={()=>{setQuery("");setSort("default");setStatus("all");}}>Reset</button><span>{visible.length} packages</span></div>
       {/* LIST */}
       <div className="packages-grid">
-        {packages.map((pkg) => (
+        {visible.length === 0 && <p className="empty-text">No matching packages</p>}
+        {visible.map((pkg) => (
           <div key={pkg._id} className="admin-package-card">
             <div className="top">
               <h3>{pkg.name}</h3>

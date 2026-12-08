@@ -1,6 +1,7 @@
 import "./PackageCard.css";
+import { Link } from "react-router-dom";
 
-const PackageCard = ({ title, description, price, tag }) => {
+const PackageCard = ({ id, title, description, price, tag }) => {
   return (
     <div className="package-card">
       {/* Tag */}
@@ -10,8 +11,8 @@ const PackageCard = ({ title, description, price, tag }) => {
       <p>{description}</p>
 
       <div className="package-footer">
-        <span className="package-price">₹{price}</span>
-        <button className="package-btn">Book Now</button>
+        <span className="package-price">{price}</span>
+        <Link className="package-btn" to={`/appointment?package=${encodeURIComponent(id || "")}`}>Book Now</Link>
       </div>
     </div>
   );

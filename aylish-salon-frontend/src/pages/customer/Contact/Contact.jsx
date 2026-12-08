@@ -28,7 +28,7 @@ const Contact = () => {
               <span>✉️</span>
               <div>
                 <strong>Email</strong>
-                <p>hello@aylishsalon.com</p>
+                <p>aylishsalon@gmail.com</p>
               </div>
             </li>
 
@@ -37,8 +37,7 @@ const Contact = () => {
               <div>
                 <strong>Address</strong>
                 <p>
-                  123 Fashion Street, Mumbai,
-                  Maharashtra 400001
+                  105/68 Ghadi Wali Masjid, Hafeez Building, Chaman Ganj, Kanpur
                 </p>
               </div>
             </li>
@@ -47,14 +46,14 @@ const Contact = () => {
               <span>🕒</span>
               <div>
                 <strong>Opening Hours</strong>
-                <p>10:00 AM – 8:00 PM (Tue–Sun)</p>
+                <p>10:00 AM – 11:00 PM (Closed Tuesday)</p>
               </div>
             </li>
           </ul>
 
           {/* Map placeholder */}
           <div className="map-box">
-            <p>📍 Map will be shown here</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Ghadi+Wali+Masjid+Chaman+Ganj+Kanpur" target="_blank" rel="noreferrer">Open directions in Google Maps</a>
           </div>
         </div>
 
@@ -62,13 +61,13 @@ const Contact = () => {
         <div className="contact-form-box">
           <h3>Send a Message</h3>
 
-          <form className="contact-form">
-            <input type="text" placeholder="Your Name" />
-            <input type="email" placeholder="Your Email" />
-            <input type="tel" placeholder="Phone Number" />
-            <textarea placeholder="Your Message"></textarea>
+          <form className="contact-form" onSubmit={e=>{e.preventDefault();const d=new FormData(e.currentTarget);window.open("https://wa.me/919876543210?text="+encodeURIComponent(`Hello Aylish Salon, ${d.get("name")} (${d.get("email")}, ${d.get("phone")}): ${d.get("message")}`),"_blank","noopener,noreferrer");}}>
+            <input type="text" name="name" required placeholder="Your Name" />
+            <input type="email" name="email" required placeholder="Your Email" />
+            <input type="tel" name="phone" required placeholder="Phone Number" />
+            <textarea name="message" required placeholder="Your Message"></textarea>
 
-            <button type="submit">Send Message</button>
+            <button type="submit">Send via WhatsApp</button>
           </form>
         </div>
       </div>

@@ -19,6 +19,7 @@ const gallerySchema = new mongoose.Schema(
         "bridal",
         "skin",
         "nails",
+        "before-after",
       ],
     },
 

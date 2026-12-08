@@ -13,7 +13,9 @@ const CATEGORY_MAP = {
   Hair: "hair",
   Skin: "skin",
   Makeup: "makeup",
-  "Before / After": "Before / After",
+  Nails: "nails",
+  General: "general",
+  "Before / After": "before-after",
 };
 
 const CATEGORIES = Object.keys(CATEGORY_MAP);
@@ -32,7 +34,7 @@ const ManageGallery = () => {
   const fetchImages = async () => {
     try {
       const apiCategory = CATEGORY_MAP[activeCategory];
-      const res = await getGalleryImages(apiCategory);
+      const res = await getGalleryImages(apiCategory, true);
       setImages(res?.data?.data || []);
     } catch (err) {
       console.error("Fetch gallery error:", err);
@@ -64,7 +66,7 @@ const ManageGallery = () => {
 
       fetchImages();
     } catch (err) {
-      console.error("Upload gallery error:", err);
+      alert(err.response?.data?.message || "Image upload failed");
     } finally {
       setLoading(false);
     }
@@ -77,7 +79,7 @@ const ManageGallery = () => {
       await deleteGalleryImage(id);
       fetchImages();
     } catch (err) {
-      console.error("Delete gallery error:", err);
+      alert("Image deletion failed");
     }
   };
 

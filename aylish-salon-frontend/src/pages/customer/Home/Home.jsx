@@ -32,7 +32,7 @@ const Home = () => {
       const galleryRes = await getGalleryImages();
 
       setServices(serviceRes?.data?.data || []);
-      setPackages(packageRes?.data || []);
+      setPackages((packageRes?.data || []).filter(p=>p.isActive));
       setGallery(galleryRes?.data?.data || []);
     } catch (err) {
       console.error("HOME ERROR:", err);
@@ -76,10 +76,10 @@ const Home = () => {
         </div>
 
         <div className="hero-images">
-          <img src="https://i.pinimg.com/736x/c7/40/e7/c740e7edd8553ab6a4bc5a061ee7da65.jpg"/>
-          <img src="https://i.pinimg.com/1200x/c2/cf/69/c2cf69d4eccc8689fe719fb2b3692095.jpg" className="img2" />
-          <img src= "https://i.pinimg.com/1200x/b9/2a/5b/b92a5bdcc3af0573193575499186c88c.jpg"/>
-          <img src="https://i.pinimg.com/736x/e0/5f/69/e05f69fdc81a94c0e679b1009adcd1d1.jpg" className="img4" />
+          <img src={hero1} alt="Salon inspiration"/>
+          <img src={hero2} alt="Salon inspiration" className="img2" />
+          <img src={hero3} alt="Salon inspiration"/>
+          <img src={hero4} alt="Salon inspiration" className="img4" />
         </div>
       </section>
 
@@ -164,7 +164,7 @@ const Home = () => {
 
             <button
               className="book-btn"
-              onClick={() => navigate("/Appointment")}
+              onClick={() => navigate(`/appointment?package=${pkg._id}`)}
             >
               Book Now
             </button>

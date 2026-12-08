@@ -1,4 +1,5 @@
 import "./Footer.css";
+import logo from "../../../assets/logo.png";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
@@ -22,7 +23,7 @@ const Footer = () => {
           </a>
 
           <a
-            href="https://wa.me/919935562426"
+            href="https://wa.me/919876543210"
             target="_blank"
             rel="noreferrer"
             className="cta-btn outline"
@@ -35,9 +36,7 @@ const Footer = () => {
       {/* ================= FOOTER MAIN ================= */}
       <div className="footer-main">
         <div className="footer-col brand">
-          <div className="brand-logo">
-            
-          </div>
+          <div className="brand-logo"><img src={logo} alt="Aylish Salon"/><strong>AYLISH SALON</strong></div>
           <p>
             Where Beauty Meets Elegance. Experience premium salon
             services in a luxurious and comfortable environment.

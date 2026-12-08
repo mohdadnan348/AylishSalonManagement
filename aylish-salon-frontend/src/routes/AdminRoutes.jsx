@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import AdminLayout from "../layouts/AdminLayout";
 
 import Login from "../pages/admin/Login/Login";
@@ -12,6 +12,7 @@ import ManageGallery from "../pages/admin/Gallery/ManageGallery";
 const AdminRoutes = () => {
   return (
     <Routes>
+      <Route index element={<Navigate to="dashboard" replace/>}/>
       <Route path="login" element={<Login />} />
 
       <Route element={<AdminLayout />}>

@@ -44,12 +44,12 @@ const Dashboard = () => {
       const apptDate = new Date(a.preferredDate);
 
       // ✅ TODAY FIX
-      if (apptDate >= todayStart && apptDate <= todayEnd) {
+      if (a.status !== "Cancelled" && apptDate >= todayStart && apptDate <= todayEnd) {
         todayCount++;
       }
 
       if (a.status === "Pending") pendingCount++;
-      if (a.status === "Confirmed") upcomingCount++;
+      if (a.status === "Confirmed" && apptDate >= todayStart) upcomingCount++;
       if (a.status === "Completed") completedCount++;
     });
 

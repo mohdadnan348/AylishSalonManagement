@@ -33,6 +33,10 @@ router.post(
  * =====================================
  */
 router.get("/", safe(getGalleryImages));
+router.get("/admin", protectAdmin, safe(async (req, res) => {
+  req.galleryAdmin = true;
+  return getGalleryImages(req, res);
+}));
 
 /**
  * =====================================

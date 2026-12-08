@@ -24,7 +24,7 @@ const App = () => {
       {/* ✅ WhatsApp Floating Button */}
       {!isAdminRoute && (
         // <a
-        //   href="https://wa.me/919935562426"
+        //   href="https://wa.me/919876543210"
         //   target="_blank"
         //   rel="noopener noreferrer"
         //   className="whatsapp-float"
@@ -35,7 +35,7 @@ const App = () => {
         //   />
         // </a>
         <a
-        href="https://wa.me/919935562426"
+        href="https://wa.me/919876543210"
         target="_blank"
         rel="noopener noreferrer"
         className="whatsapp-float"
