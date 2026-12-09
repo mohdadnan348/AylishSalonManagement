@@ -1,203 +1,83 @@
-/* ================= PAGE ================= */
-.appointment-page {
-  min-height: 100vh;
-  background: linear-gradient(180deg, #fafafa, #ffffff);
-  display: flex;
-  justify-content: center;
-  padding: 80px 20px;
-}
-
-.appointment-box {
-  width: 100%;
-  max-width: 760px;
-  background: #fff;
-  border-radius: 18px;
-  padding: 36px 32px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
-}
-
-.appointment-box h2 {
-  font-size: 26px;
-  font-weight: 600;
-}
-
-.appointment-box p {
-  font-size: 14px;
-  color: #777;
-  margin-bottom: 26px;
-}
-
-/* ================= FORM ================= */
-.appointment-form {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-}
-
-/* full width */
-.package-select,
-.service-multi-select,
-textarea,
-button {
-  grid-column: span 2;
-}
-
-/* ================= INPUTS ================= */
-.appointment-form input,
-.appointment-form textarea,
-.package-select select {
-  width: 100%;
-  padding: 14px 16px;
-  border-radius: 12px;
-  border: 1px solid #ddd;
-  font-size: 14px;
-}
-
-/* ================= LABELS ================= */
-.package-select label,
-.service-multi-select label {
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 10px;
-  display: block;
-}
-
-/* ================= SERVICES WRAPPER ================= */
-.service-options {
-  border: 1px solid #ddd;
+/* Scoped booking styles; shared SalonPages.css remains intact. */
+.salon-fields .booking-time {
+  min-width: 0;
+  border: 1px solid #e7d9c8;
   border-radius: 16px;
-  padding: 14px;
-  max-height: 260px;
-  overflow-y: auto;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  background: #fafafa;
-}
-
-/* ================= SERVICE CARD (MAIN SERVICES) ================= */
-.service-item-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  padding: 14px 20px;
-  border-radius: 14px;
-  background: #fff;
-  border: 1px solid #e5e5e5;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  min-height: 56px;
-}
-
-.service-item-card:hover {
-  border-color: #000;
-  background: #f9f9f9;
-}
-
-/* checkbox */
-.service-item-card input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  accent-color: #000;
-  cursor: pointer;
+  padding: clamp(12px, 3vw, 22px);
+  background: #fffdf9;
   margin: 0;
-  padding: 0;
-  margin-top: 3px;
 }
-
-/* service text */
-.service-item-card .service-text {
-  font-size: 14px;
-  font-weight: 500;
-  color: #333;
-  line-height: 1.4;
-  white-space: normal;
+.salon-fields .booking-time legend {
+  font-weight: 700;
+  padding: 0 8px;
+  color: #282019;
 }
-
-/* ================= HAIR WIG BOX ================= */
-.hair-wig-consultation-box {
-  margin: 18px 0;
-  padding: 14px;
-  border: 1px dashed #ccc;
-  border-radius: 12px;
-  background: #fafafa;
-}
-
-.hair-wig-consultation-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  font-weight: 500;
-  padding: 14px 20px;
-  border-radius: 14px;
-  background: #fff;
-  border: 1px solid #e5e5e5;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.hair-wig-consultation-item:hover {
-  border-color: #000;
-  background: #f9f9f9;
-}
-
-.hair-wig-consultation-item input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  accent-color: #000;
-  cursor: pointer;
-  margin: 0;
-  padding: 0;
-  margin-top: 3px;
-}
-
-.hair-wig-consultation-item .consultation-text {
-  font-size: 14px;
-  font-weight: 500;
-  color: #333;
-  line-height: 1.4;
-}
-
-.hair-wig-consultation-item small {
-  display: block;
-  font-size: 12px;
-  color: #777;
-  margin-top: 4px;
-}
-
-/* ================= BUTTON ================= */
-.appointment-form button {
-  margin-top: 10px;
-  padding: 14px;
-  border-radius: 14px;
-  border: none;
-  background: #000;
-  color: #fff;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-/* ================= SUCCESS ================= */
-.success-box {
-  text-align: center;
-}
-
-/* ================= ERROR ================= */
-.error-text {
-  grid-column: span 2;
-  color: #c62828;
+.salon-fields .booking-hint {
   font-size: 13px;
+  color: #756a60;
+  margin: 0 0 12px;
 }
-
-/* ================= RESPONSIVE ================= */
-@media (max-width: 768px) {
-  .appointment-form {
-    grid-template-columns: 1fr;
+.salon-fields .booking-period {
+  margin-top: 16px;
+}
+.salon-fields .booking-period h3 {
+  font-size: 14px;
+  font-weight: 650;
+  margin: 0 0 10px;
+  color: #65513c;
+}
+.salon-fields .booking-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 105px), 1fr));
+  gap: 8px;
+}
+.salon-fields .booking-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 5px;
+  border: 1px solid #d9cbbb;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.salon-fields .booking-slot input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.salon-fields .booking-slot:focus-within {
+  outline: 2px solid #986b38;
+  outline-offset: 2px;
+}
+.salon-fields .booking-slot.selected {
+  background: #282019;
+  color: white;
+  border-color: #282019;
+}
+.salon-fields .booking-slot:has(input:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: #eee;
+}
+.salon-fields .booking-selected,
+.salon-fields .salon-choice:has(input:checked) {
+  background: #f4e8d5;
+  border-color: #986b38;
+}
+.salon-fields .salon-choice-grid {
+  min-width: 0;
+}
+@media (max-width: 420px) {
+  .salon-fields .booking-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .service-options {
-    grid-template-columns: 1fr;
+  .salon-fields .booking-slot {
+    font-size: 13px;
   }
 }
