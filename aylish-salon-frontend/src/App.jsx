@@ -70,7 +70,7 @@ const App = () => {
     <>
       {!isAdminView && <Header />}
 
-      <AppRoutes />
+      {isAdminView ? <AppRoutes /> : <main className="public-site"><AppRoutes /></main>}
 
       {!isAdminView && <Footer />}
 

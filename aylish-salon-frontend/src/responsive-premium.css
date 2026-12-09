@@ -1,0 +1,44 @@
+/* Public storefront refinement; admin screens retain their existing styles. */
+.public-site{flex:1;min-width:0;--lux-ink:#282019;--lux-gold:#986b38;--lux-paper:#fffdf9;--lux-border:#e7d9c8;background:#faf7f1}
+.public-site :is(.home,.salon-page,.packages-page,.public-gallery){min-width:0}
+.site-header .header-container{max-width:1440px;padding:12px clamp(16px,4vw,56px);gap:16px}
+.site-header .header-nav a{font-weight:600;white-space:nowrap;padding:10px 2px;font-size:14px}
+.site-header .header-nav a:last-child{background:#f0e4d2;border-radius:999px;padding:10px 16px;color:#654522}
+.site-header .header-nav a:last-child::after{display:none}
+.site-header .call-btn{white-space:nowrap;min-height:44px}
+.public-site .home .hero{max-width:1600px;margin:auto;background:radial-gradient(ellipse at 85% 15%,#efe0ca 0,transparent 65%),#faf7f1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:clamp(42px,7vw,108px) clamp(20px,6vw,90px)}
+.public-site .hero-left h1{font-size:clamp(38px,5.1vw,76px);line-height:1.07;max-width:12em}
+.public-site .hero-left p{max-width:48ch;font-size:clamp(15px,1.5vw,18px)}
+.public-site .hero-images{gap:12px;min-width:0;align-items:center}
+.public-site .hero-images img{width:100%;height:clamp(130px,20vw,290px);object-fit:cover;border-radius:22px;box-shadow:0 12px 32px #33200d18}
+.public-site .hero-actions button,.public-site .salon-primary,.public-site .salon-secondary,.public-site .package-btn{min-height:46px;border-radius:999px!important;padding:12px 22px}
+.public-site .home .section{padding:clamp(40px,6vw,88px) clamp(18px,6vw,88px)}
+.public-site .home .section.gray{background:#f0e7da}
+.public-site :is(.service-grid,.package-grid,.packages-grid,.gallery-grid){gap:clamp(14px,2vw,26px);grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:stretch}
+.public-site :is(.service-card,.package-card,.salon-panel){min-width:0;border-radius:22px!important;background:#fffdf9;box-shadow:0 8px 32px #33200d0b!important;border:1px solid var(--lux-border)!important;overflow-wrap:anywhere}
+.public-site :is(.service-card,.package-card){padding:clamp(18px,2.5vw,30px)}
+.public-site .package-card{display:flex;flex-direction:column}.public-site .package-card .package-footer{margin-top:auto;flex-wrap:wrap;gap:12px}
+.public-site :is(.salon-hero,.packages-hero,.pg-heading){background:radial-gradient(ellipse at 85% 0%,#59432d,#241d18 72%)!important;color:#fff8e9!important;padding:clamp(42px,7vw,90px) 20px}
+.public-site :is(.salon-hero,.packages-hero,.pg-heading) h1,.public-site .pg-heading h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(34px,5vw,62px);line-height:1.12;color:#fff8e9}
+.public-site .packages-hero p{color:#e3d6c5!important}
+.public-site .salon-wrap{padding:clamp(28px,5vw,64px) clamp(16px,3vw,36px)}
+.public-site .salon-search input{border:0!important;box-shadow:none;background:transparent!important}
+.public-site .salon-tabs button,.public-site .pg-filters button{min-height:42px}
+.public-site .salon-fields :is(input:not([type=checkbox]),select,textarea){min-height:46px;font-size:16px}
+.public-site .salon-choice{min-height:46px;overflow-wrap:anywhere}
+.public-site .salon-summary{top:110px}
+.public-site .pg-item{border-radius:20px;box-shadow:0 8px 24px #33200d15}
+.public-site .pg-item img{transition:transform .3s ease}
+.public-site .ay-hair-offer{width:calc(100% - 32px);max-width:1200px;margin:clamp(24px,4vw,48px) auto}
+.public-site .ay-offer-item{padding:22px 14px;border-radius:18px}
+.public-site .ay-offer-item a{min-height:44px;display:flex;align-items:center;justify-content:center}
+.public-site .hair-patch-section{gap:clamp(20px,4vw,48px)}
+.public-site .hair-patch-images img{height:clamp(220px,32vw,420px)}
+.footer .footer-bottom{padding-right:clamp(76px,8vw,120px)}
+.footer .footer-developer-brand strong{font-size:16px;letter-spacing:.02em}
+.footer .footer-developer-enquiry a{min-height:40px}
+@media(hover:hover){.public-site .pg-item:hover img{transform:scale(1.045)}.public-site .salon-service-row:hover{background:#faf3e9}.public-site .salon-primary:hover{filter:brightness(1.1)}}
+@media(max-width:1000px){.site-header .header-container{flex-wrap:wrap;gap:8px}.site-header .header-nav{display:flex!important;order:3;width:100%;overflow-x:auto;justify-content:flex-start;gap:18px;padding:4px 0 8px;scrollbar-width:thin}.site-header .header-nav a{flex-shrink:0}.public-site .home .hero{grid-template-columns:1fr}.public-site .hero-left h1{max-width:18em}.public-site .hero-images img{height:clamp(140px,32vw,300px)}.public-site .salon-summary{top:145px}}
+@media(max-width:760px){.public-site .salon-summary{position:static}.public-site .salon-book-grid,.public-site .salon-contact-grid,.public-site .salon-service-grid{grid-template-columns:minmax(0,1fr)}.public-site .salon-panel{padding:20px}.public-site .hair-patch-section{grid-template-columns:1fr}.footer .footer-bottom{padding-right:20px;padding-bottom:90px}}
+@media(max-width:520px){.site-header .header-container{padding:8px 14px}.site-header .header-nav{gap:14px}.site-header .header-nav a{font-size:13px}.public-site .home .hero{padding:34px 18px}.public-site .hero-images{gap:9px}.public-site .hero-images img{border-radius:14px;height:clamp(110px,35vw,180px);margin-top:0}.public-site .hero-actions{gap:10px}.public-site .hero-actions button{width:100%}.public-site .salon-field-grid,.public-site .salon-choice-grid{grid-template-columns:1fr}.public-site .pg-grid{gap:10px}.public-site .pg-info{overflow-wrap:anywhere}.public-site .ay-offer-grid{grid-template-columns:1fr}.public-site .ay-hair-offer{width:calc(100% - 24px);padding:24px 14px}.footer .footer-main{padding:32px 20px}.footer .footer-developer{align-items:flex-start}.footer .footer-developer-enquiry{border:0;padding-left:0}}
+@media(prefers-reduced-motion:reduce){.public-site .pg-item img{transition:none}}

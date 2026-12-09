@@ -1,9 +1,10 @@
 import "./PackageCard.css";
 import { Link } from "react-router-dom";
 
-const PackageCard = ({ id, title, description, price, tag, services = [] }) => {
+const PackageCard = ({ id, title, description, price, tag, image, services = [] }) => {
   return (
     <div className="package-card">
+      {image && <img className="package-photo" src={image} alt={title} loading="lazy"/>}
       {/* Tag */}
       {tag && <div className="package-tag">{tag}</div>}
 

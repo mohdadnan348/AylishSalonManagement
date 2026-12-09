@@ -1,9 +1,12 @@
+import {useState} from "react";
+import {Menu,X} from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 import "./Header.css";
 import logo from "../../../assets/logo.png";
 
 const Header = () => {
   const navigate = useNavigate();
+  const [open,setOpen]=useState(false);
 
   return (
     <header className="site-header">
@@ -15,7 +18,8 @@ const Header = () => {
         </button>
 
         {/* NAV */}
-        <nav className="header-nav">
+        <button type="button" className="header-menu-toggle" aria-label={open?"Close menu":"Open menu"} aria-expanded={open} aria-controls="site-navigation" onClick={()=>setOpen(v=>!v)}>{open?<X/>:<Menu/>}</button>
+        <nav id="site-navigation" className={"header-nav"+(open?" is-open":"")} onClick={()=>setOpen(false)}>
           <NavLink to="/">Home</NavLink>
           <NavLink to="/services">Services</NavLink>
           <NavLink to="/packages">Packages</NavLink>

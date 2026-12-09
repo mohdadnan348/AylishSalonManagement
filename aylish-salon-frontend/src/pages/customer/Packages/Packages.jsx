@@ -62,6 +62,7 @@ const Packages = () => {
                 key={pkg._id}
                 id={pkg._id}
                 title={pkg.name}
+                image={pkg.image?.url}
                 description={pkg.description}
                 services={pkg.services}
                 price={
