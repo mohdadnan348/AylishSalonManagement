@@ -9,6 +9,7 @@ import "./index.css";
 import "./modern.css";
 import "./responsive-premium.css";
 import "./editorial.css";
+import "./image-responsive.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

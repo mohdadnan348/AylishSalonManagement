@@ -35,7 +35,7 @@ export default function Gallery() {
     <header className="pg-heading"><small>THE AYLISH PORTFOLIO</small><h2>Our Work</h2><p>Real transformations by our professional stylists</p></header>
     <div className="pg-filters" aria-label="Gallery categories">{CATEGORIES.map(cat => <button type="button" key={cat} aria-pressed={activeCategory === cat} className={activeCategory === cat ? "active" : ""} onClick={() => setActiveCategory(cat)}>{cat}</button>)}</div>
     {loading ? <p role="status">Loading gallery…</p> : error ? <p role="alert">Unable to refresh gallery. Please try again shortly.</p> : filtered.length === 0 ? <p className="pg-empty">No images in this category yet.</p> : null}
-    <div className="pg-grid">{filtered.map(g => <button type="button" className="pg-item" key={g._id} onClick={() => setPreview(g)}><img loading="lazy" src={g.image?.url} alt={g.title || categoryLabel(g.category)} /><span className="pg-info"><small>{categoryLabel(g.category)}</small><strong>{g.title || "Salon Work"}</strong></span></button>)}</div>
+    <div className="pg-grid">{filtered.map(g => <button type="button" className="pg-item" key={g._id} onClick={() => setPreview(g)}><img loading="lazy" decoding="async" src={g.image?.url} alt={g.title || categoryLabel(g.category)} /><span className="pg-info"><small>{categoryLabel(g.category)}</small><strong>{g.title || "Salon Work"}</strong></span></button>)}</div>
     {preview && <div className="pg-modal" role="dialog" aria-modal="true" aria-label={preview.title || "Gallery preview"} onClick={() => setPreview(null)}><button type="button" aria-label="Close preview" onClick={() => setPreview(null)}>×</button><img src={preview.image?.url} alt={preview.title || "Salon Work"}/></div>}
   </main>;
 }
