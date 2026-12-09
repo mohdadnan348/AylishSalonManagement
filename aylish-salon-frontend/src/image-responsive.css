@@ -25,3 +25,8 @@
 .public-site .ed-package-photo{object-fit:contain}
 .footer .brand-logo img{width:145px;height:auto;max-height:110px;object-fit:contain}
 @media(max-width:800px){.public-site .ed-hero,.public-site .ed-feature{grid-template-columns:minmax(0,1fr)}.public-site .ed-hero-photo>img{max-height:480px}.public-site .ed-copy h1{font-size:clamp(42px,10vw,76px)}.public-site .ed-feature>img{max-height:420px}}
+
+/* Full hero photograph: no cropping at any viewport. */
+.public-site .editorial-home .ed-hero-photo { position:relative; min-height:0; height:auto; aspect-ratio:auto; align-self:center; overflow:hidden; background:transparent; }
+.public-site .editorial-home .ed-hero-photo > img { display:block; position:static; inset:auto; width:100%; height:auto; min-height:0; max-height:none; max-width:100%; aspect-ratio:auto; object-fit:contain; object-position:center; transform:none; }
+@media(max-width:800px){ .public-site .editorial-home .ed-hero { grid-template-columns:minmax(0,1fr); min-height:0; } }
