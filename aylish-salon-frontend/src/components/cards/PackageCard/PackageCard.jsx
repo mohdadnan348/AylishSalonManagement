@@ -1,11 +1,10 @@
-import {photoFor,recoverPhoto} from "../../../assets/photos";
 import "./PackageCard.css";
 import { Link } from "react-router-dom";
 
 const PackageCard = ({ id, title, description, price, tag, image, services = [] }) => {
   return (
     <div className="package-card">
-      <img className="package-photo" src={image||photoFor(title).src} onError={e=>recoverPhoto(e,photoFor(title).fallback)} alt={title+" inspiration"} loading="lazy"/>
+      {image && <img className="package-photo" src={image} alt={title} loading="lazy" decoding="async" onError={e=>{e.currentTarget.style.display="none";}}/>}
       {/* Tag */}
       {tag && <div className="package-tag">{tag}</div>}
 

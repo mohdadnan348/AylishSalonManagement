@@ -1,4 +1,4 @@
 import multer from "multer";
 import { v2 as cloudinary } from "cloudinary";
-const parser=multer({storage:multer.memoryStorage(),limits:{fileSize:5*1024*1024,files:1,fields:40},fileFilter(req,file,cb){cb(null,["image/jpeg","image/png","image/webp"].includes(file.mimetype));}});
+const parser=multer({storage:multer.memoryStorage(),limits:{fileSize:5*1024*1024,files:1,fields:200},fileFilter(req,file,cb){cb(null,["image/jpeg","image/png","image/webp"].includes(file.mimetype));}});
 export default {single(field){return [parser.single(field),async(req,res,next)=>{if(!req.file)return next();try{cloudinary.config({cloud_name:process.env.CLOUDINARY_CLOUD_NAME,api_key:process.env.CLOUDINARY_API_KEY,api_secret:process.env.CLOUDINARY_API_SECRET});const result=await new Promise((resolve,reject)=>{cloudinary.uploader.upload_stream({folder:"aylish/public",resource_type:"image",allowed_formats:["jpg","jpeg","png","webp"]},(err,result)=>err?reject(err):resolve(result)).end(req.file.buffer);});req.file.path=result.secure_url;req.file.filename=result.public_id;next();}catch(e){next(e);}}];}};

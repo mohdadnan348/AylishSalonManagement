@@ -52,7 +52,7 @@ export const createPackage = async (req, res) => {
       name,
       description: description || "",
       services,
-      price: price ?? null,
+      price: price === "" ? null : price ?? null,
       image,
       isActive: isActive ?? true,
     });
@@ -137,6 +137,8 @@ export const getPackageById = async (req, res) => {
 export const updatePackage = async (req, res) => {
   try {
     const updateData = { ...req.body };
+    delete updateData["services[]"];
+    if(updateData.price === "") updateData.price = null;
 
     // 🔁 services[] fix
     if (req.body["services[]"] || req.body.services) {

@@ -25,6 +25,10 @@ const ManagePackages = () => {
 
   const [showModal, setShowModal] = useState(false);
   const [editingId, setEditingId] = useState(null);
+  const [imageFile,setImageFile] = useState(null);
+  const [existingImage,setExistingImage] = useState("");
+  const [preview,setPreview] = useState("");
+  useEffect(()=>{if(!imageFile){setPreview("");return;} const url=URL.createObjectURL(imageFile);setPreview(url);return ()=>URL.revokeObjectURL(url);},[imageFile]);
 
   const [form, setForm] = useState({
     name: "",
@@ -51,6 +55,7 @@ const ManagePackages = () => {
   const resetForm = () => {
     setForm({ name: "", description: "", price: "", services: "" });
     setEditingId(null);
+    setImageFile(null);setExistingImage("");
   };
 
   /* ================= CRUD ================= */
@@ -65,13 +70,14 @@ const ManagePackages = () => {
 
     setActionLoading(true);
 
-    const payload = {
+    let payload = {
       name: form.name,
       description: form.description,
       price: price ? Number(price) : null,
       services,
     };
 
+    if(imageFile){const data=new FormData();data.append("name",payload.name);data.append("description",payload.description);data.append("price",price);services.forEach(service=>data.append("services[]",service));data.append("image",imageFile);payload=data;}
     try {
     if (editingId) {
       await updatePackage(editingId, payload);
@@ -87,6 +93,7 @@ const ManagePackages = () => {
 
   const handleEdit = (pkg) => {
     setEditingId(pkg._id);
+    setImageFile(null);setExistingImage(pkg.image?.url || "");
     setForm({
       name: pkg.name,
       description: pkg.description,
@@ -134,6 +141,7 @@ const ManagePackages = () => {
         {visible.length === 0 && <p className="empty-text">No matching packages</p>}
         {visible.map((pkg) => (
           <div key={pkg._id} className="admin-package-card">
+            {pkg.image?.url && <img className="admin-package-preview" src={pkg.image.url} alt={pkg.name} loading="lazy"/>}
             <div className="top">
               <h3>{pkg.name}</h3>
               <div className="icons">
@@ -204,6 +212,10 @@ const ManagePackages = () => {
               value={form.services} onChange={e => setForm({...form, services: e.target.value})} />
             <small>Type or paste one service per line. {form.services.split(/\r?\n/).filter(s => s.trim()).length} services</small>
 
+            <label htmlFor="package-image">Package photo (optional)</label>
+            <input id="package-image" type="file" accept="image/jpeg,image/png,image/webp" disabled={actionLoading} onChange={e=>{const file=e.target.files?.[0];if(file && (!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024)){alert('Choose a JPG, PNG or WebP image up to 5 MB');e.target.value='';setImageFile(null);return;}setImageFile(file||null);}}/>
+            {(preview||existingImage) && <img className="admin-package-preview" src={preview||existingImage} alt="Package photo preview"/>}
+            <small>Choose a photo to upload or replace the existing photo. Leave blank to keep the current photo.</small>
             <div className="modal-actions">
               <button onClick={() => setShowModal(false)}>
                 Cancel

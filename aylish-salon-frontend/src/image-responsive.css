@@ -13,3 +13,15 @@
 @media(max-width:1000px){.public-site .ed-feature>img{max-height:440px}}
 @media(max-width:650px){.public-site .ed-hero-photo{aspect-ratio:5/4;min-height:0}.public-site .ed-feature>img{height:auto;aspect-ratio:4/3;max-height:none}.public-site :is(.salon-service-photo,.package-photo,.ed-package-photo,.ay-offer-photo){aspect-ratio:4/3;height:auto}.public-site .pg-modal{padding:12px}.public-site .pg-modal img{max-height:78dvh}}
 @media(max-width:360px){.public-site .ed-treatment-grid,.public-site .pg-grid{grid-template-columns:minmax(0,1fr)}.public-site .ed-hero-photo{aspect-ratio:1/1}}
+
+/* Homepage: full photographs, no forced cropping or zoom. */
+.public-site .ed-hero,.public-site .ed-feature{grid-template-columns:repeat(2,minmax(0,1fr));min-height:0;align-items:center}
+.public-site .ed-copy,.public-site .ed-feature>div{min-width:0;overflow-wrap:anywhere}
+.public-site .ed-copy h1{font-size:clamp(42px,6vw,94px)}
+.public-site .ed-hero-photo{min-height:0;aspect-ratio:auto;background:#eee5d8;align-self:center}
+.public-site .ed-hero-photo>img{position:static;width:100%;height:auto;max-height:680px;object-fit:contain}
+.public-site .ed-feature>img{height:auto;min-height:0;max-height:560px;aspect-ratio:auto;object-fit:contain;background:#eee5d8}
+.public-site :is(.ed-image,.ed-gallery a) img{object-fit:contain;transform:none!important;background:#eee5d8}
+.public-site .ed-package-photo{object-fit:contain}
+.footer .brand-logo img{width:145px;height:auto;max-height:110px;object-fit:contain}
+@media(max-width:800px){.public-site .ed-hero,.public-site .ed-feature{grid-template-columns:minmax(0,1fr)}.public-site .ed-hero-photo>img{max-height:480px}.public-site .ed-copy h1{font-size:clamp(42px,10vw,76px)}.public-site .ed-feature>img{max-height:420px}}

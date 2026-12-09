@@ -171,3 +171,5 @@
 .package-includes-input {min-height:180px;resize:vertical;line-height:1.6;font:inherit;}
 .package-includes-label {font-weight:600;}
 .manage-packages-page .modal small {color:#666;}
+
+.admin-package-preview{display:block;width:100%;max-height:220px;object-fit:contain;background:#f6f0e7;border-radius:12px;margin:8px 0;} .manage-packages-page .modal{max-height:90dvh;overflow-y:auto;}

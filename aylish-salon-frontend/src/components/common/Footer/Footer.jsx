@@ -37,7 +37,7 @@ const Footer = () => {
       {/* ================= FOOTER MAIN ================= */}
       <div className="footer-main">
         <div className="footer-col brand">
-          <div className="brand-logo"><img src={logo} alt="Aylish Salon"/><strong>AYLISH SALON</strong></div>
+          <div className="brand-logo"><img src={logo} alt="Aylish Salon"/></div>
           <p>
             Where Beauty Meets Elegance. Experience premium salon
             services in a luxurious and comfortable environment.
