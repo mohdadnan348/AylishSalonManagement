@@ -24,7 +24,7 @@ const AdminSidebar = () => {
     <aside className="admin-sidebar">
       {/* LOGO */}
         <div className="sidebar-logo">
-        <img src={logo} alt="AYlish Admin" className="sidebar-logo-img" /><span className="brand-word">AYLISH<small>MANAGEMENT</small></span>
+        <img src={logo} alt="Aylish Salon" className="sidebar-logo-img" />
       </div>
 
       {/* MENU */}

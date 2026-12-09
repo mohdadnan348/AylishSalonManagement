@@ -91,3 +91,8 @@
   font-size: 16px;
   font-weight: 600;
 }
+
+.admin-layout .admin-sidebar .sidebar-logo { display:flex; justify-content:center; align-items:center; padding:12px 8px 24px; min-width:0; }
+.admin-layout .admin-sidebar .sidebar-logo-img { width:148px; height:100px; max-width:100%; object-fit:contain; background:transparent!important; padding:0!important; border-radius:0!important; }
+.admin-layout .admin-sidebar .menu-item.active { background:#28231f; color:#fff; }
+@media(max-width:900px){.admin-layout .admin-sidebar .sidebar-logo{justify-content:flex-start;padding:0} .admin-layout .admin-sidebar .sidebar-logo-img{width:90px;height:60px} .admin-layout .admin-sidebar .sidebar-menu{min-width:0;scrollbar-width:thin} }

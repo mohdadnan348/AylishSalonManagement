@@ -175,14 +175,16 @@ const ManagePackages = () => {
 
       {/* MODAL */}
       {showModal && (
-        <div className="modal-overlay">
-          <div className="modal">
+        <div className="modal-overlay package-modal-overlay">
+          <div className="modal package-modal" role="dialog" aria-modal="true" aria-labelledby="package-modal-title">
             <div className="modal-header">
-              <h2>{editingId ? "Edit Package" : "Add Package"}</h2>
-              <span onClick={() => setShowModal(false)}>✕</span>
+              <h2 id="package-modal-title">{editingId ? "Edit Package" : "Add Package"}</h2>
+              <button type="button" className="package-close" aria-label="Close dialog" onClick={() => setShowModal(false)}>✕</button>
             </div>
 
-            <input
+            <div className="package-modal-body">
+            <label htmlFor="package-name">Package name</label>
+            <input id="package-name"
               placeholder="Package Name"
               value={form.name}
               onChange={(e) =>
@@ -190,7 +192,8 @@ const ManagePackages = () => {
               }
             />
 
-            <textarea
+            <label htmlFor="package-description">Description</label>
+            <textarea id="package-description" rows={4}
               placeholder="Description"
               value={form.description}
               onChange={(e) =>
@@ -198,7 +201,8 @@ const ManagePackages = () => {
               }
             />
 
-            <input
+            <label htmlFor="package-price">Price (optional)</label>
+            <input id="package-price" inputMode="decimal"
               placeholder="Price (optional)"
               value={form.price}
               onChange={(e) =>
@@ -216,6 +220,7 @@ const ManagePackages = () => {
             <input id="package-image" type="file" accept="image/jpeg,image/png,image/webp" disabled={actionLoading} onChange={e=>{const file=e.target.files?.[0];if(file && (!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024)){alert('Choose a JPG, PNG or WebP image up to 5 MB');e.target.value='';setImageFile(null);return;}setImageFile(file||null);}}/>
             {(preview||existingImage) && <img className="admin-package-preview" src={preview||existingImage} alt="Package photo preview"/>}
             <small>Choose a photo to upload or replace the existing photo. Leave blank to keep the current photo.</small>
+            </div>
             <div className="modal-actions">
               <button onClick={() => setShowModal(false)}>
                 Cancel
