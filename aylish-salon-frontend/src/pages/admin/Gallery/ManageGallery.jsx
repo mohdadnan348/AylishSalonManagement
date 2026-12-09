@@ -6,19 +6,7 @@ import {
 } from "../../../services/gallery.service";
 import "./ManageGallery.css";
 
-// UI label → backend value mapping
-const CATEGORY_MAP = {
-  All: "",
-  Bridal: "bridal",
-  Hair: "hair",
-  Skin: "skin",
-  Makeup: "makeup",
-  Nails: "nails",
-  General: "general",
-  "Before / After": "before-after",
-};
-
-const CATEGORIES = Object.keys(CATEGORY_MAP);
+import { CATEGORY_MAP, CATEGORIES, categoryLabel } from "../../../services/gallery.categories";
 
 const ManageGallery = () => {
   const [images, setImages] = useState([]);
@@ -64,7 +52,8 @@ const ManageGallery = () => {
       setTitle("");
       setCategory("Bridal");
 
-      fetchImages();
+      if (activeCategory === category) fetchImages();
+      else setActiveCategory(category);
     } catch (err) {
       alert(err.response?.data?.message || "Image upload failed");
     } finally {
@@ -119,7 +108,7 @@ const ManageGallery = () => {
           <div key={item._id} className="gallery-card">
             <img src={item.image?.url} alt={item.title || item.category} />
             <div className="overlay">
-              <span>{item.title || item.category}</span>
+              <span>{item.title || "Salon Work"} · {categoryLabel(item.category)}</span>
               <button onClick={() => handleDelete(item._id)}>🗑</button>
             </div>
           </div>

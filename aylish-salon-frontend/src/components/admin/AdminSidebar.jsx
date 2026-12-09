@@ -44,6 +44,7 @@ const AdminSidebar = () => {
           Packages
         </NavLink>
 
+        <NavLink to="/admin/offers" className="menu-item"><Gift size={18} /> Offers</NavLink>
         <NavLink to="/admin/gallery" className="menu-item">
           <Image size={18} />
           Gallery

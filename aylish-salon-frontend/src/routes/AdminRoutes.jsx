@@ -6,6 +6,7 @@ import {
   Outlet,
 } from "react-router-dom";
 
+import ManageOffers from "../pages/admin/Offers/ManageOffers";
 import AdminLayout from "../layouts/AdminLayout";
 
 // Admin pages
@@ -41,6 +42,7 @@ const AdminRoutes = () => {
       {/* PROTECTED ADMIN ROUTES */}
       <Route element={<ProtectedRoute />}>
         <Route element={<AdminLayout />}>
+          <Route path="offers" element={<ManageOffers />} />
           <Route
             path="dashboard"
             element={<Dashboard />}

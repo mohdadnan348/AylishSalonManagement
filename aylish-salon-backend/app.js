@@ -9,6 +9,7 @@ import packageRoutes from "./routes/package.routes.js";
 import appointmentRoutes from "./routes/appointment.routes.js";
 import galleryRoutes from "./routes/gallery.routes.js";
 import settingsRoutes from "./routes/settings.routes.js";
+import offerRoutes from "./routes/offer.routes.js";
 
 const app = express();
 
@@ -138,6 +139,7 @@ app.use("/api/packages", packageRoutes);
 app.use("/api/appointments", appointmentRoutes);
 app.use("/api/gallery", galleryRoutes);
 app.use("/api/settings", settingsRoutes);
+app.use("/api/offers", offerRoutes);
 
 // ===============================
 // HEALTH CHECK

@@ -1,0 +1,14 @@
+import {useEffect,useState} from 'react';
+import api from '../../../services/api';
+import './ManageOffers.css';
+const blank={name:'',price:'',badge:'',starting:false,active:true};
+export default function ManageOffers(){
+ const [items,setItems]=useState([]),[form,setForm]=useState(blank),[id,setId]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[notice,setNotice]=useState('');
+ const load=async()=>{const r=await api.get('/offers/admin');setItems(r.data);};
+ useEffect(()=>{load().catch(e=>setError(e.response?.data?.message||'Unable to load offers'));},[]);
+ const field=(k,v)=>setForm(f=>({...f,[k]:v}));
+ const reset=()=>{setForm(blank);setId(null);};
+ const save=async e=>{e.preventDefault();setBusy(true);setError('');setNotice('');try{const data={...form,price:Number(form.price)};if(id)await api.put('/offers/'+id,data);else await api.post('/offers',data);reset();await load();setNotice('Offer saved successfully');}catch(e){setError(e.response?.data?.message||'Unable to save offer');}finally{setBusy(false);}};
+ const toggle=async item=>{setBusy(true);setError('');try{await api.put('/offers/'+item._id,{...item,active:!item.active});await load();}catch(e){setError(e.response?.data?.message||'Unable to update offer');}finally{setBusy(false);}};
+ return <section className="manage-offers"><h1>Manage Offers</h1><p>Create and update offers displayed on your website.</p>{error&&<p role="alert">{error}</p>}{notice&&<p role="status">{notice}</p>}<form onSubmit={save}><h2>{id?'Edit Offer':'Create Offer'}</h2><label>Offer / service name<input required maxLength={120} value={form.name} onChange={e=>field('name',e.target.value)}/></label><label>Offer price (₹)<input required type="number" min="0" step="0.01" value={form.price} onChange={e=>field('price',e.target.value)}/></label><label>Offer badge (optional)<input maxLength={60} placeholder="50% OFF" value={form.badge} onChange={e=>field('badge',e.target.value)}/></label><label className="offer-check"><input type="checkbox" checked={form.starting} onChange={e=>field('starting',e.target.checked)}/> Starting from price</label><label className="offer-check"><input type="checkbox" checked={form.active} onChange={e=>field('active',e.target.checked)}/> Show on website</label><button disabled={busy}>{id?'Update Offer':'Create Offer'}</button>{id&&<button type="button" onClick={reset}>Cancel edit</button>}</form><div className="manage-offer-grid">{items.map(item=><article key={item._id}><small>{item.badge}</small><h3>{item.name}</h3><p>{item.starting?'From ':''}₹{item.price}</p><p>{item.active?'Active':'Hidden'}</p><button disabled={busy} onClick={()=>{setId(item._id);setForm({name:item.name,price:String(item.price),badge:item.badge||'',starting:item.starting,active:item.active});}}>Edit</button> <button disabled={busy} onClick={()=>toggle(item)}>{item.active?'Deactivate':'Activate'}</button></article>)}</div></section>;
+}
