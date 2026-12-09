@@ -1,78 +1,9 @@
-import "./Contact.css";
-
-const Contact = () => {
-  return (
-    <div className="contact-page">
-      {/* ================= HERO ================= */}
-      <div className="contact-hero">
-        <h1>Contact Us</h1>
-        <p>We’d love to hear from you. Get in touch with AYlish Salon.</p>
-      </div>
-
-      {/* ================= CONTENT ================= */}
-      <div className="contact-container">
-        {/* Left: Info */}
-        <div className="contact-info">
-          <h3>Get in Touch</h3>
-
-          <ul>
-            <li>
-              <span>📞</span>
-              <div>
-                <strong>Phone</strong>
-                <p>+91 98765 43210</p>
-              </div>
-            </li>
-
-            <li>
-              <span>✉️</span>
-              <div>
-                <strong>Email</strong>
-                <p>aylishsalon@gmail.com</p>
-              </div>
-            </li>
-
-            <li>
-              <span>📍</span>
-              <div>
-                <strong>Address</strong>
-                <p>
-                  105/68 Ghadi Wali Masjid, Hafeez Building, Chaman Ganj, Kanpur
-                </p>
-              </div>
-            </li>
-
-            <li>
-              <span>🕒</span>
-              <div>
-                <strong>Opening Hours</strong>
-                <p>10:00 AM – 11:00 PM (Closed Tuesday)</p>
-              </div>
-            </li>
-          </ul>
-
-          {/* Map placeholder */}
-          <div className="map-box">
-            <a href="https://www.google.com/maps/search/?api=1&query=Ghadi+Wali+Masjid+Chaman+Ganj+Kanpur" target="_blank" rel="noreferrer">Open directions in Google Maps</a>
-          </div>
-        </div>
-
-        {/* Right: Form */}
-        <div className="contact-form-box">
-          <h3>Send a Message</h3>
-
-          <form className="contact-form" onSubmit={e=>{e.preventDefault();const d=new FormData(e.currentTarget);window.open("https://wa.me/919876543210?text="+encodeURIComponent(`Hello Aylish Salon, ${d.get("name")} (${d.get("email")}, ${d.get("phone")}): ${d.get("message")}`),"_blank","noopener,noreferrer");}}>
-            <input type="text" name="name" required placeholder="Your Name" />
-            <input type="email" name="email" required placeholder="Your Email" />
-            <input type="tel" name="phone" required placeholder="Phone Number" />
-            <textarea name="message" required placeholder="Your Message"></textarea>
-
-            <button type="submit">Send via WhatsApp</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-export default Contact;
+import { Phone, MessageCircle, MapPin, Clock, Mail, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import "../SalonPages.css";
+const wa="https://wa.me/916306795485";
+const maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("105/68 Ghadi Wali Masjid, Hafeez Building, Chaman Ganj, Kanpur");
+export default function Contact(){
+ const send=e=>{e.preventDefault();const d=new FormData(e.currentTarget);window.open(wa+"?text="+encodeURIComponent(`Hello Aylish Salon,\nName: ${d.get("name")}\nPhone: ${d.get("phone")}\nEmail: ${d.get("email")||"Not provided"}\n${d.get("message")}`),"_blank","noopener,noreferrer");};
+ return <main className="salon-page"><section className="salon-hero"><span className="salon-kicker">LET'S CONNECT</span><h1>We'd love to see you.</h1><p>Questions about a treatment, bridal look or your next appointment? Our team is here to help.</p><Link className="salon-primary" to="/appointment">Book your visit <ArrowUpRight size={17}/></Link></section><section className="salon-wrap salon-contact-grid"><div className="salon-panel"><span className="salon-kicker">VISIT OR REACH US</span><h2>Get in touch</h2>{[[Phone,"Call us","+91 99355 62426","tel:+919935562426"],[MessageCircle,"WhatsApp","+91 63067 95485",wa],[Mail,"Email","aylishsalon@gmail.com","mailto:aylishsalon@gmail.com"],[MapPin,"Visit the salon","105/68 Ghadi Wali Masjid, Hafeez Building, Chaman Ganj, Kanpur",maps],[Clock,"Opening hours","10:00 AM – 11:00 PM · Closed Tuesday",null]].map(([Icon,title,detail,url])=><div className="salon-contact-row" key={title}><span className="salon-icon"><Icon size={22}/></span><div><h3>{title}</h3>{url?<a href={url} target={url.startsWith("https")?"_blank":undefined} rel="noopener noreferrer">{detail}</a>:<p>{detail}</p>}</div></div>)}<a className="salon-secondary" href={maps} target="_blank" rel="noopener noreferrer">Get directions <ArrowUpRight size={16}/></a></div><div className="salon-panel"><span className="salon-kicker">SEND AN ENQUIRY</span><h2>How can we help?</h2><p className="salon-muted">We'll open WhatsApp with your message ready to send.</p><form className="salon-fields" onSubmit={send}><label>Your name<input name="name" autoComplete="name" required maxLength={120} placeholder="Full name"/></label><label>Mobile number<input name="phone" type="tel" autoComplete="tel" required pattern="[0-9+ ()-]{10,16}" placeholder="Your phone number"/></label><label>Email (optional)<input name="email" type="email" autoComplete="email" placeholder="you@example.com"/></label><label>Your message<textarea name="message" required maxLength={2000} rows={5} placeholder="Tell us what you're looking for…"/></label><button className="salon-primary" type="submit"><MessageCircle size={19}/> Continue to WhatsApp</button></form></div></section></main>
+}

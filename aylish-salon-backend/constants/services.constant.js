@@ -22,11 +22,12 @@ const SERVICES = [
       "Hair Color / Highlights",
       "Hair Spa",
       "Keratin / Smoothening",
+      "Hair Botox", "Kerabonding", "Global Hair Colour", "Highlights", "Balayage Hair Colour", "Hair Wash", "Hair Styling",
     ],
   },
   {
     category: "Makeup (Women)",
-    items: ["Haldi Makeup", "Glam Makeup"],
+    items: ["Haldi Makeup", "Glam Makeup", "Bridal HD Makeup", "Bridal Hairdo", "Hair Accessories", "False Eyelashes", "Contact Lenses"],
   },
   {
     category: "Skin / Facial",
@@ -44,12 +45,12 @@ const SERVICES = [
       "Manicure",
       "Pedicure",
       "Detan Cleanup",
-      "Face Waxing",
+      "Face Waxing", "Full Body Bleach", "Eyebrow Threading", "Upper Lip Threading",
     ],
   },
   {
     category: "Nail Art",
-    items: ["Nail Art"],
+    items: ["Nail Art", "Artificial Nails"],
   },
   {
     category: "Beard & Grooming",

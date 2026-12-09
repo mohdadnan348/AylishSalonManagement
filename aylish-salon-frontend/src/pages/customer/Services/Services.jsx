@@ -1,105 +1,13 @@
 import { useEffect, useState } from "react";
-import "./Services.css";
-
-import Loader from "../../../components/common/Loader/Loader";
+import { Link } from "react-router-dom";
+import { Scissors, Sparkles, Flower2, Hand, UserRound, Search, ArrowUpRight } from "lucide-react";
+import HairOffer from "../../../components/common/HairOffer/HairOffer";
+import "../SalonPages.css";
 import { getAllServices } from "../../../services/service.service";
-
-const Services = () => {
-  const [serviceGroups, setServiceGroups] = useState([]);
-  const [query,setQuery] = useState("");
-  const [category,setCategory] = useState("All");
-  const visible = serviceGroups.filter(g=>category === "All" || g.category === category).map(g=>({...g,items:g.items.filter(item=>item.toLowerCase().includes(query.toLowerCase()) || g.category.toLowerCase().includes(query.toLowerCase()))})).filter(g=>g.items.length);
-  const [loading, setLoading] = useState(true);
-  const [openCategory, setOpenCategory] = useState(null);
-
-  useEffect(() => {
-    const fetchServices = async () => {
-      try {
-        const res = await getAllServices();
-        const data = res.data.data || [];
-        setServiceGroups(data);
-
-        // open first category by default
-        if (data.length > 0) {
-          setOpenCategory(data[0].category);
-        }
-      } catch (err) {
-        console.error("Failed to load services", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchServices();
-  }, []);
-
-  const toggleCategory = (category) => {
-    setOpenCategory((prev) =>
-      prev === category ? null : category
-    );
-  };
-
-  if (loading) {
-    return <Loader text="Loading services..." />;
-  }
-
-  return (
-    <div className="services-page">
-      {/* ================= HEADER ================= */}
-      <div className="services-hero">
-        <h1>Our Services</h1>
-        <p>
-          Premium beauty & grooming services crafted by professionals
-        </p>
-      </div>
-
-      {/* ================= ACCORDION ================= */}
-      <div className="filter-bar"><input aria-label="Search services" placeholder="Search treatments" value={query} onChange={e=>setQuery(e.target.value)}/><select aria-label="Service category" value={category} onChange={e=>setCategory(e.target.value)}><option>All</option>{serviceGroups.map(g=><option key={g.category}>{g.category}</option>)}</select><button onClick={()=>{setQuery("");setCategory("All");}}>Reset</button></div>
-      <div className="services-accordion">
-        {visible.length === 0 && <p className="empty-text">No matching services</p>}
-        {visible.map((group) => {
-          const isOpen = Boolean(query) || category !== "All" || openCategory === group.category;
-
-          return (
-            <div
-              key={group.category}
-              className={`service-group ${isOpen ? "open" : ""}`}
-            >
-              {/* HEADER */}
-              <div
-                className="service-group-header"
-                onClick={() => toggleCategory(group.category)}
-              >
-                <h2>{group.category}</h2>
-                <div className="meta">
-                  <span>{group.items.length} services</span>
-                  <span className="arrow">
-                    {isOpen ? "▲" : "▼"}
-                  </span>
-                </div>
-              </div>
-
-              {/* BODY */}
-              {isOpen && (
-                <div className="service-group-body">
-                  {group.items.map((service, index) => (
-                    <div
-                      key={index}
-                      className="service-row"
-                    >
-                      <span className="service-name">
-                        {service}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-};
-
-export default Services;
+const icons = [Scissors, Sparkles, Flower2, Hand, UserRound];
+export default function Services(){
+ const [groups,setGroups]=useState([]), [query,setQuery]=useState(""), [category,setCategory]=useState("All"), [status,setStatus]=useState("loading"), [attempt,setAttempt]=useState(0);
+ useEffect(()=>{let active=true; setStatus("loading"); getAllServices().then(r=>{if(active){setGroups(r.data.data || []);setStatus("ready");}}).catch(()=>{if(active)setStatus("error");});return()=>{active=false};},[attempt]);
+ const visible=groups.filter(g=>category==="All"||g.category===category).map(g=>({...g,items:g.items.filter(s=>(s+" "+g.category).toLowerCase().includes(query.trim().toLowerCase()))})).filter(g=>g.items.length);
+ return <main className="salon-page"><section className="salon-hero"><span className="salon-kicker">THE AYLISH EXPERIENCE</span><h1>Beauty, tailored to you.</h1><p>Explore our hair, skin, makeup and grooming treatments. Find your perfect service and request an appointment.</p><Link className="salon-primary" to="/appointment">Book an appointment <ArrowUpRight size={17}/></Link></section><section className="salon-wrap"><div className="salon-section-heading"><span className="salon-kicker">OUR TREATMENT MENU</span><h2>Discover your next look</h2></div><div className="salon-search"><Search size={20}/><input aria-label="Search services" placeholder="Search hair, facial, makeup…" value={query} onChange={e=>setQuery(e.target.value)}/></div><div className="salon-tabs">{["All",...groups.map(g=>g.category)].map(c=><button type="button" key={c} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</div>{status==="loading"?<p role="status">Loading treatments…</p>:status==="error"?<div role="alert">Unable to load treatments. <button className="salon-secondary" onClick={()=>setAttempt(a=>a+1)}>Try again</button></div>:<><p className="salon-muted">{visible.reduce((n,g)=>n+g.items.length,0)} treatments found</p><div className="salon-service-grid">{visible.map(g=>{const Icon=icons[groups.findIndex(x=>x.category===g.category)%icons.length];return <article className="salon-panel" key={g.category}><div className="salon-card-heading"><span className="salon-icon"><Icon size={24}/></span><div><h2>{g.category}</h2><small>{g.items.length} treatments</small></div></div><div>{g.items.map(s=><Link className="salon-service-row" key={s} to={"/appointment?service="+encodeURIComponent(s)}><span>{s}</span><ArrowUpRight size={16}/></Link>)}</div></article>})}</div>{!visible.length&&<p>No matching treatments. Try another search.</p>}</>}<HairOffer/></section></main>
+}

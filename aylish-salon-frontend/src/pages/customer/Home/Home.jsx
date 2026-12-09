@@ -1,3 +1,4 @@
+import HairOffer from "../../../components/common/HairOffer/HairOffer";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Home.css";
@@ -85,6 +86,7 @@ const Home = () => {
 
       
 
+      <HairOffer />
       {/* ================= SERVICES ================= */}
 <section className="section">
   <h2>Our Services</h2>

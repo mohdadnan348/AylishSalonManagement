@@ -1,3 +1,4 @@
+import HairOffer from "../../../components/common/HairOffer/HairOffer";
 import { useEffect, useState } from "react";
 import "./Packages.css";
 
@@ -47,6 +48,7 @@ const Packages = () => {
         </p>
       </div>
 
+      <HairOffer />
       <div className="filter-bar"><input aria-label="Search packages" placeholder="Search packages" value={query} onChange={e=>setQuery(e.target.value)}/><select aria-label="Sort prices" value={sort} onChange={e=>setSort(e.target.value)}><option value="default">Default order</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select><button onClick={()=>{setQuery("");setSort("default");setStatus("all");}}>Reset</button><span>{visible.length} packages</span></div>
       <div className="packages-container">
         {loading ? (

@@ -27,7 +27,7 @@ const Header = () => {
         {/* CALL BUTTON */}
         <button
           className="call-btn"
-          onClick={() => window.open("tel:+9199355 62426")}
+          onClick={() => window.open("tel:+919935562426")}
         >
           Call Now
         </button>

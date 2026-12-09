@@ -23,7 +23,7 @@ const Footer = () => {
           </a>
 
           <a
-            href="https://wa.me/919876543210"
+            href="https://wa.me/916306795485"
             target="_blank"
             rel="noreferrer"
             className="cta-btn outline"
@@ -56,7 +56,8 @@ const Footer = () => {
         <div className="footer-col">
           <h4>Contact Us</h4>
           <ul>
-            <li>📞 +91 99355 62426</li>
+            <li>📞 <a href="tel:+919935562426">+91 99355 62426</a></li>
+            <li>💬 <a href="https://wa.me/916306795485" target="_blank" rel="noopener noreferrer">+91 63067 95485</a></li>
             <li>✉️ aylishsalon@gmail.com
 </li>
             <li>
