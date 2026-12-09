@@ -11,7 +11,7 @@ import {
   togglePackageStatus,
 } from "../../../services/package.service";
 
-import { getAllServices } from "../../../services/service.service";
+
 
 const ManagePackages = () => {
   const [packages, setPackages] = useState([]);
@@ -19,7 +19,7 @@ const ManagePackages = () => {
   const [sort,setSort] = useState("default");
   const [status,setStatus] = useState("all");
   const visible = packages.filter(p => [p.name,p.description,...(p.services||[])].join(" ").toLowerCase().includes(query.toLowerCase()) && (status === "all" || Boolean(p.isActive) === (status === "active"))).sort((a,b)=> sort === "default" ? 0 : a.price == null ? (b.price == null ? 0 : 1) : b.price == null ? -1 : sort === "low" ? a.price-b.price : b.price-a.price);
-  const [services, setServices] = useState([]);
+
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
 
@@ -30,7 +30,7 @@ const ManagePackages = () => {
     name: "",
     description: "",
     price: "",
-    services: [],
+    services: "",
   });
 
   /* ================= FETCH ================= */
@@ -39,41 +39,26 @@ const ManagePackages = () => {
     setPackages(res.data || []); // ✅ FIXED
   };
 
-  const fetchServices = async () => {
-    const res = await getAllServices();
-    const flat = [];
-    res.data.data.forEach((g) =>
-      g.items.forEach((s) => flat.push(s))
-    );
-    setServices(flat);
-  };
-
   useEffect(() => {
     const init = async () => {
       setLoading(true);
-      try { await Promise.all([fetchPackages(), fetchServices()]); } catch (e) { alert("Could not load packages or services"); } finally { setLoading(false); }
+      try { await fetchPackages(); } catch (e) { alert("Could not load packages"); } finally { setLoading(false); }
     };
     init();
   }, []);
 
   /* ================= HELPERS ================= */
   const resetForm = () => {
-    setForm({ name: "", description: "", price: "", services: [] });
+    setForm({ name: "", description: "", price: "", services: "" });
     setEditingId(null);
-  };
-
-  const toggleService = (service) => {
-    setForm((prev) => ({
-      ...prev,
-      services: prev.services.includes(service)
-        ? prev.services.filter((s) => s !== service)
-        : [...prev.services, service],
-    }));
   };
 
   /* ================= CRUD ================= */
   const handleSubmit = async () => {
-    if (!form.name || !form.description || form.services.length === 0) {
+    const services = form.services.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    const price = form.price.trim().replace(/,/g, "");
+    if (price && (!Number.isFinite(Number(price)) || Number(price) < 0)) { alert("Enter a valid price"); return; }
+    if (!form.name.trim() || !form.description.trim() || !services.length) {
       alert("Please fill all required fields");
       return;
     }
@@ -83,8 +68,8 @@ const ManagePackages = () => {
     const payload = {
       name: form.name,
       description: form.description,
-      price: form.price || null,
-      services: form.services,
+      price: price ? Number(price) : null,
+      services,
     };
 
     try {
@@ -105,8 +90,8 @@ const ManagePackages = () => {
     setForm({
       name: pkg.name,
       description: pkg.description,
-      price: pkg.price || "",
-      services: pkg.services,
+      price: String(pkg.price ?? ""),
+      services: (pkg.services || []).join("\n"),
     });
     setShowModal(true);
   };
@@ -213,18 +198,11 @@ const ManagePackages = () => {
               }
             />
 
-            <div className="service-list">
-              {services.map((s) => (
-                <label key={s}>
-                  <input
-                    type="checkbox"
-                    checked={form.services.includes(s)}
-                    onChange={() => toggleService(s)}
-                  />
-                  {s}
-                </label>
-              ))}
-            </div>
+            <label className="package-includes-label" htmlFor="package-includes">Package includes</label>
+            <textarea id="package-includes" className="package-includes-input" rows={9}
+              placeholder={"One service per line\nHair Spa\nHair Botox - ₹2,999"}
+              value={form.services} onChange={e => setForm({...form, services: e.target.value})} />
+            <small>Type or paste one service per line. {form.services.split(/\r?\n/).filter(s => s.trim()).length} services</small>
 
             <div className="modal-actions">
               <button onClick={() => setShowModal(false)}>

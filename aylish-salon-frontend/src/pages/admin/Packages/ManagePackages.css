@@ -166,3 +166,8 @@
     grid-template-columns: 1fr;
   }
 }
+
+.manage-packages-page .modal {max-height:90dvh;overflow-y:auto; width: min(560px, 94vw);}
+.package-includes-input {min-height:180px;resize:vertical;line-height:1.6;font:inherit;}
+.package-includes-label {font-weight:600;}
+.manage-packages-page .modal small {color:#666;}

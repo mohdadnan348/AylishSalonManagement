@@ -61,3 +61,7 @@
 .package-btn:hover {
   background: #000;
 }
+
+.package-includes {list-style:none;padding:0;margin:16px 0;display:grid;gap:8px;text-align:left;}
+.package-includes li {display:flex;gap:8px;line-height:1.5;overflow-wrap:anywhere;}
+.package-includes li::before {content:"✓";color:#986b35;font-weight:bold;}

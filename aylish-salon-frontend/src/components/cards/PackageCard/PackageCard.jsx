@@ -1,7 +1,7 @@
 import "./PackageCard.css";
 import { Link } from "react-router-dom";
 
-const PackageCard = ({ id, title, description, price, tag }) => {
+const PackageCard = ({ id, title, description, price, tag, services = [] }) => {
   return (
     <div className="package-card">
       {/* Tag */}
@@ -9,6 +9,7 @@ const PackageCard = ({ id, title, description, price, tag }) => {
 
       <h3>{title}</h3>
       <p>{description}</p>
+      {services.length > 0 && <ul className="package-includes">{services.map((service, i) => <li key={i}>{service}</li>)}</ul>}
 
       <div className="package-footer">
         <span className="package-price">{price}</span>

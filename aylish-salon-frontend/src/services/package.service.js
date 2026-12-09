@@ -36,7 +36,7 @@ export const getPackageById = async (id) => {
 export const createPackage = async (formData) => {
   const res = await api.post("/packages", formData, {
     headers: {
-      "Content-Type": "multipart/form-data",
+      "Content-Type": formData instanceof FormData ? "multipart/form-data" : "application/json",
     },
   });
   return res.data;
@@ -51,7 +51,7 @@ export const createPackage = async (formData) => {
 export const updatePackage = async (id, formData) => {
   const res = await api.put(`/packages/${id}`, formData, {
     headers: {
-      "Content-Type": "multipart/form-data",
+      "Content-Type": formData instanceof FormData ? "multipart/form-data" : "application/json",
     },
   });
   return res.data;

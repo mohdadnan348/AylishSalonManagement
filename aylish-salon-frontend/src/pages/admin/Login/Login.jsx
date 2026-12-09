@@ -14,6 +14,7 @@ const Login = () => {
     password: "",
   });
 
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -58,13 +59,16 @@ const Login = () => {
   return (
     <div className="admin-login-page">
       <div className="login-card">
-        <img className="login-brand" src={logo} alt="Aylish Salon"/><h2>Admin Login</h2>
-        <p>Login to access admin dashboard</p>
+        <div className="login-eyebrow">AYLISH • MANAGEMENT</div>
+        <img className="login-brand" src={logo} alt="Aylish Salon"/><h2>Welcome back</h2>
+        <p>Sign in to your salon management workspace.</p>
 
-        {error && <div className="error-msg">{error}</div>}
+        {error && <div className="error-msg" role="alert">{error}</div>}
 
         <form className="login-form" onSubmit={handleSubmit}>
+          <label htmlFor="admin-email">Email address</label>
           <input
+            id="admin-email" autoComplete="username" required
             type="email"
             name="email"
             placeholder="Email address"
@@ -72,20 +76,26 @@ const Login = () => {
             onChange={handleChange}
           />
 
+          <label htmlFor="admin-password">Password</label>
+          <div className="login-password">
           <input
-            type="password"
+            id="admin-password" autoComplete="current-password" required
+            type={showPassword ? "text" : "password"}
             name="password"
             placeholder="Password"
             value={form.password}
             onChange={handleChange}
           />
 
+          <button className="password-toggle" type="button" aria-pressed={showPassword} onClick={() => setShowPassword(v => !v)}>{showPassword ? "Hide" : "Show"}</button>
+          </div>
           <button type="submit" disabled={loading}>
-            {loading ? "Logging in..." : "Login"}
+            {loading ? "Logging in..." : "Sign in"}
           </button>
         </form>
 
         {loading && <Loader />}
+        <div className="login-note">Authorized salon staff only</div>
       </div>
     </div>
   );

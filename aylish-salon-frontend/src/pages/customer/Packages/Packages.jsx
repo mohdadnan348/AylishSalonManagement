@@ -61,10 +61,11 @@ const Packages = () => {
                 id={pkg._id}
                 title={pkg.name}
                 description={pkg.description}
+                services={pkg.services}
                 price={
                   pkg.price === null || pkg.price === undefined
                     ? "Price on Request"
-                    : `₹${pkg.price}`
+                    : `₹${Number(pkg.price).toLocaleString("en-IN")}`
                 }
                 tag=""
               />
